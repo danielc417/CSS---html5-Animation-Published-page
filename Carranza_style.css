@@ -1,0 +1,146 @@
+/*
+  Student: Daniel Carranza
+  File: Carranza_style.css
+*/
+
+/* ===== Basic Reset & Layout ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0f172a;
+  color: #e5e7eb;
+  padding: 20px;
+}
+
+.site-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.section {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #1f2937;
+  border-radius: 12px;
+}
+
+/* ===== Section 1: Navigation Bar Effect ===== */
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 10px;
+}
+
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  color: #e5e7eb;
+  font-weight: 600;
+  padding-bottom: 4px;
+}
+
+/* underline (starts at 0% width) */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #60a5fa;
+  transition: width 0.3s ease;
+}
+
+/* on hover, animate underline to 100% */
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ===== Section 2: Button Effects ===== */
+
+.btn {
+  border: none;
+  padding: 12px 24px;
+  margin: 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #3b82f6;
+  color: #f9fafb;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* grow on hover */
+.btn-grow:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.6);
+}
+
+/* pulsing glow using keyframes + box-shadow */
+.btn-pulse {
+  animation: pulseGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 rgba(96, 165, 250, 0);
+  }
+  100% {
+    box-shadow: 0 0 18px rgba(96, 165, 250, 0.9);
+  }
+}
+
+/* ===== Section 3: Text Animation ===== */
+
+.animated-heading {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.9s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Section 4: CSS Sprite Animation ===== */
+/* Uses sprite.png in the same folder as index.html */
+
+.rabbit-sprite {
+  width: 150px;              /* display size */
+  height: 150px;
+  margin-top: 15px;
+  background-image: url("sprite.png");
+  background-repeat: no-repeat;
+  background-size: auto 100%;   /* sprite sheet scaled to element height */
+  display: inline-block;
+
+  /* frame-by-frame animation */
+  animation: rabbitRun 1s steps(6) infinite;
+}
+
+/* moves background-position across the sprite strip */
+@keyframes rabbitRun {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
